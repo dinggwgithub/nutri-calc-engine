@@ -21,6 +21,7 @@ func SetupRouter() *gin.Engine {
 		nutrient := api.Group("/nutrient")
 		{
 			nutrient.GET("/average", controllers.GetNutrientAverage)
+			nutrient.POST("/average/batch", controllers.GetNutrientAverageBatch)
 		}
 	}
 

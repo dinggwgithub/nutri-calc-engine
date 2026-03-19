@@ -85,6 +85,168 @@ const docTemplate = `{
                     }
                 }
             }
+        },
+        "/nutrient/average/batch": {
+            "post": {
+                "description": "批量查询多个群体的营养素平均值，支持一次传入多个(gender, age, crowd)组合",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "营养数据"
+                ],
+                "summary": "批量获取营养素平均值",
+                "parameters": [
+                    {
+                        "description": "批量查询请求",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controllers.BatchQueryRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "$ref": "#/definitions/controllers.BatchQueryResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "参数错误",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "服务器错误",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "controllers.BatchQueryItem": {
+            "type": "object",
+            "required": [
+                "age",
+                "crowd",
+                "gender"
+            ],
+            "properties": {
+                "age": {
+                    "type": "integer"
+                },
+                "crowd": {
+                    "type": "string"
+                },
+                "gender": {
+                    "type": "string"
+                },
+                "nutrient_name": {
+                    "type": "string"
+                }
+            }
+        },
+        "controllers.BatchQueryRequest": {
+            "type": "object",
+            "required": [
+                "items"
+            ],
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/controllers.BatchQueryItem"
+                    }
+                }
+            }
+        },
+        "controllers.BatchQueryResponse": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer"
+                },
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/controllers.BatchQueryResultItem"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "controllers.BatchQueryResultItem": {
+            "type": "object",
+            "properties": {
+                "age": {
+                    "type": "integer"
+                },
+                "crowd": {
+                    "type": "string"
+                },
+                "data": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/definitions/models.NutrientAverage"
+                        }
+                    }
+                },
+                "gender": {
+                    "type": "string"
+                },
+                "nutrient_name": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.NutrientAverage": {
+            "type": "object",
+            "properties": {
+                "age": {
+                    "type": "integer"
+                },
+                "crowd": {
+                    "type": "string"
+                },
+                "gender": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "nutrient_name": {
+                    "type": "string"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "unit": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "number"
+                }
+            }
         }
     }
 }`
