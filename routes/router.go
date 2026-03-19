@@ -3,10 +3,11 @@ package routes
 import (
 	"nutrition-goal-system/controllers"
 
+	_ "nutrition-goal-system/docs"
+
 	"github.com/gin-gonic/gin"
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
-	_ "nutrition-goal-system/docs"
 )
 
 func SetupRouter() *gin.Engine {
@@ -21,6 +22,7 @@ func SetupRouter() *gin.Engine {
 		nutrient := api.Group("/nutrient")
 		{
 			nutrient.GET("/average", controllers.GetNutrientAverage)
+			nutrient.POST("/average/batch", controllers.BatchGetNutrientAverage)
 		}
 	}
 
