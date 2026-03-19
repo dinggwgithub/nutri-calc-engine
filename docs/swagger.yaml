@@ -1,4 +1,74 @@
 basePath: /api
+definitions:
+  models.BatchQueryItem:
+    properties:
+      age:
+        type: integer
+      crowd:
+        type: string
+      gender:
+        type: string
+    required:
+    - age
+    - crowd
+    - gender
+    type: object
+  models.BatchQueryRequest:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/models.BatchQueryItem'
+        maxItems: 100
+        minItems: 1
+        type: array
+      nutrient_name:
+        type: string
+    required:
+    - items
+    type: object
+  models.BatchQueryResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        items:
+          $ref: '#/definitions/models.BatchQueryResponseItem'
+        type: array
+      message:
+        type: string
+    type: object
+  models.BatchQueryResponseItem:
+    properties:
+      data:
+        additionalProperties:
+          items:
+            $ref: '#/definitions/models.NutrientAverage'
+          type: array
+        type: object
+      error:
+        type: string
+      request:
+        $ref: '#/definitions/models.BatchQueryItem'
+    type: object
+  models.NutrientAverage:
+    properties:
+      age:
+        type: integer
+      crowd:
+        type: string
+      gender:
+        type: string
+      id:
+        type: integer
+      nutrient_name:
+        type: string
+      region:
+        type: string
+      unit:
+        type: string
+      value:
+        type: number
+    type: object
 host: localhost:8080
 info:
   contact: {}
@@ -52,6 +122,40 @@ paths:
               type: string
             type: object
       summary: 获取营养素平均值
+      tags:
+      - 营养数据
+  /nutrient/average/batch:
+    post:
+      consumes:
+      - application/json
+      description: 根据多组性别、年龄、人群参数批量获取各地区的营养素平均值
+      parameters:
+      - description: 批量查询请求参数
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BatchQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            $ref: '#/definitions/models.BatchQueryResponse'
+        "400":
+          description: 参数错误
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 服务器错误
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: 批量获取营养素平均值
       tags:
       - 营养数据
 swagger: "2.0"
