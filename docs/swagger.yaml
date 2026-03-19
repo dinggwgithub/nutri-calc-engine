@@ -1,0 +1,57 @@
+basePath: /api
+host: localhost:8080
+info:
+  contact: {}
+  description: 营养目标系统API接口
+  title: 营养数据API
+  version: "1.0"
+paths:
+  /nutrient/average:
+    get:
+      consumes:
+      - application/json
+      description: 根据性别、年龄、人群获取全国/城市/农村等各地区的营养素平均值
+      parameters:
+      - description: 性别
+        in: query
+        name: gender
+        required: true
+        type: string
+      - description: 年龄
+        in: query
+        name: age
+        required: true
+        type: integer
+      - description: 人群
+        in: query
+        name: crowd
+        required: true
+        type: string
+      - description: 营养素名称（可选）
+        in: query
+        name: nutrient_name
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 参数错误
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 服务器错误
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: 获取营养素平均值
+      tags:
+      - 营养数据
+swagger: "2.0"
